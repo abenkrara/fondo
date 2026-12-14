@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="DevBoard: gestor de incidencias para la práctica de DOM, eventos y Git de 2.º DAW.">
+  <title>DevBoard · Gestor de incidencias</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./js/main.js"></script>
+</head>
+<body>
+  <div class="container">
+    <header class="cabecera">
+      <div class="marca"><span class="marca-icono" aria-hidden="true">▦</span><span>DEVB<span class="marca-acento">OARD</span></span></div>
+      <div class="encabezado-etiqueta">2.º DAW · DOM + EVENTOS + GIT</div>
+    </header>
+
+    <main>
+      <section class="intro" aria-labelledby="titulo-principal">
+        <p class="eyebrow">PANEL DEL EQUIPO</p>
+        <h1 id="titulo-principal">Incidencias bajo control.</h1>
+        <p>Registra errores y mejoras, cambia su estado y encuentra lo que necesita tu equipo.</p>
+      </section>
+
+      <section class="estadisticas" aria-label="Resumen del tablero">
+        <div class="estadistica"><span>Totales</span><strong id="total">0</strong></div>
+        <div class="estadistica"><span>Pendientes</span><strong id="pendientes">0</strong></div>
+        <div class="estadistica"><span>Resueltas</span><strong id="resueltas">0</strong></div>
+      </section>
+
+      <div class="paneles">
+        <section class="panel nuevo-panel" aria-labelledby="titulo-nueva">
+          <div class="titulo-panel"><span class="icono-panel" aria-hidden="true">＋</span><h2 id="titulo-nueva">Nueva incidencia</h2></div>
+          <form id="form-incidencia">
+            <label for="titulo">Descripción</label>
+            <input id="titulo" name="titulo" type="text" placeholder="Ej. Revisar formulario de acceso" required minlength="3" maxlength="70" autocomplete="off">
+            <label for="prioridad">Prioridad</label>
+            <select id="prioridad" name="prioridad">
+              <option value="baja">Baja</option>
+              <option value="media" selected>Media</option>
+              <option value="alta">Alta</option>
+            </select>
+            <button type="submit" class="boton boton-primario">Añadir incidencia <span aria-hidden="true">＋</span></button>
+          </form>
+          <p class="microayuda">Rol A · Evento <code>submit</code>, <code>FormData</code> y validación.</p>
+        </section>
+
+        <section class="panel tablero-panel" aria-labelledby="titulo-tablero">
+          <div class="titulo-tablero">
+            <div class="titulo-panel"><span class="icono-panel" aria-hidden="true">≡</span><h2 id="titulo-tablero">Tablero</h2></div>
+            <span class="contador-lista"><span id="visibles">0</span> visibles</span>
+          </div>
+          <div class="filtros" aria-label="Filtros del tablero">
+            <label class="sr-only" for="busqueda">Buscar incidencias</label>
+            <input id="busqueda" type="search" placeholder="Buscar incidencias…" autocomplete="off">
+            <label class="sr-only" for="filtro-estado">Filtrar por estado</label>
+            <select id="filtro-estado">
+              <option value="todas">Todas</option>
+              <option value="pendientes">Pendientes</option>
+              <option value="resueltas">Resueltas</option>
+            </select>
+          </div>
+          <div id="lista-incidencias" class="lista" aria-live="polite"></div>
+          <p class="microayuda">Rol B · Delegación de eventos · Rol C · Búsqueda y filtros.</p>
+        </section>
+      </div>
+      <p id="mensaje" class="mensaje" role="status" aria-live="polite">Las tarjetas están listas. Completa los retos para activar los controles.</p>
+    </main>
+
+    <footer>DevBoard · Actividad colaborativa de Desarrollo Web en Entorno Cliente</footer>
+  </div>
+</body>
+</html>

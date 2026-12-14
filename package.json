@@ -1,0 +1,10 @@
+{
+  "name": "devboard-daw",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Actividad de 2.º DAW: DOM, eventos y trabajo colaborativo con Git",
+  "scripts": {
+    "test": "node --test"
+  }
+}
