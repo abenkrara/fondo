@@ -20,6 +20,29 @@ export function iniciarFormulario() {
   // PISTA: datos.get("titulo") y datos.get("prioridad")
 
   // Mientras esta función esté incompleta, el formulario no añade tarjetas.
+  
+  if (!formulario) return;
+
+  formulario.addEventListener("submit", (evento) => {
+    evento.preventDefault();
+
+    const datos = new FormData(formulario);
+    const titulo = String(datos.get("titulo") ?? "").trim();
+    const prioridad = String(datos.get("prioridad") ?? "media");
+
+    if (titulo.length < 3) {
+      mostrarMensaje("El título debe tener al menos 3 caracteres.");
+      return;
+    }
+
+    const creada = crearIncidencia({ titulo, prioridad });
+    if (creada !== false && creada !== null) {
+      renderizar();
+      formulario.reset();
+      mostrarMensaje("Incidencia creada correctamente.");
+    }
+  });
+  
   void formulario;
   void crearIncidencia;
   void renderizar;
